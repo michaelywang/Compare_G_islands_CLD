@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which Greek Island? — A Personalized Guide for Your Family</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --deep:#162a3e; --aegean:#2a6490; --sky:#5298cc; --pale:#d0e4f4;
+  --lightest:#edf4fa; --white:#fff; --sand:#f7f3ee; --sand-dk:#e4d9ca;
+  --terra:#b8644a; --terra-lt:#dba68e; --olive:#5e7038; --olive-lt:#99ad62;
+  --plum:#6a4d88; --teal:#2e7a7a; --coral:#c86050;
+  --txt:#1c2128; --txt2:#475264; --muted:#6e7f94;
+  --bdr:#dfe5ec; --sh:0 2px 8px rgba(0,0,0,.07); --sh2:0 6px 20px rgba(0,0,0,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--txt);line-height:1.72;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,#101e2c 0%,var(--deep) 30%,var(--aegean) 70%,var(--sky) 100%);color:var(--white);padding:76px 32px 60px;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:48px;background:var(--sand);clip-path:ellipse(55% 100% at 50% 100%)}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+.hero .sub{font-size:1.05rem;opacity:.8;max-width:680px;margin:0 auto 20px}
+.hero .context{display:inline-block;padding:8px 20px;border-radius:24px;background:rgba(255,255,255,.12);font-size:.85rem;backdrop-filter:blur(6px)}
+
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+section{padding:52px 0}
+.sec-head{margin-bottom:28px}
+.sec-head h2{font-size:1.85rem;font-weight:700;color:var(--deep);margin-bottom:4px}
+.sec-head p{color:var(--muted);font-size:.92rem}
+
+/* NAV */
+.inav{background:var(--white);border-bottom:1px solid var(--bdr);padding:10px 0;position:sticky;top:0;z-index:90;box-shadow:var(--sh)}
+.inav-inner{display:flex;gap:5px;overflow-x:auto;max-width:920px;margin:0 auto;padding:0 20px;scrollbar-width:none}
+.inav-inner::-webkit-scrollbar{display:none}
+.inav a{padding:7px 14px;border-radius:18px;font-size:.8rem;font-weight:500;white-space:nowrap;text-decoration:none;color:var(--txt2);background:var(--lightest);transition:all .15s}
+.inav a:hover{background:var(--pale);color:var(--deep)}
+
+/* FRAMEWORK */
+.frame{background:var(--white);border-radius:14px;padding:28px;border:1px solid var(--bdr);box-shadow:var(--sh);margin-bottom:24px}
+
+/* ISLAND CARDS */
+.island{background:var(--white);border-radius:18px;overflow:hidden;border:1px solid var(--bdr);box-shadow:var(--sh);margin-bottom:36px}
+.island-head{padding:28px 30px 20px;color:var(--white);position:relative}
+.island-head.santorini{background:linear-gradient(135deg,#1a3a5c,var(--aegean))}
+.island-head.naxos{background:linear-gradient(135deg,#2d4a20,var(--olive))}
+.island-head.crete{background:linear-gradient(135deg,#5a2020,var(--terra))}
+.island-head.milos{background:linear-gradient(135deg,#1a4040,var(--teal))}
+.island-head.paros{background:linear-gradient(135deg,#3a2050,var(--plum))}
+.island-head.hydra{background:linear-gradient(135deg,#4a3020,#8a6a44)}
+.island-emoji{font-size:36px;margin-bottom:6px}
+.island-name{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700}
+.island-tagline{font-size:.92rem;opacity:.8;margin-top:2px}
+.island-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.badge{padding:3px 10px;border-radius:8px;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;background:rgba(255,255,255,.18)}
+.island-body{padding:28px 30px}
+
+/* GETTING THERE */
+.transit-box{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:14px 0 18px;padding:16px;background:var(--lightest);border-radius:10px}
+.transit-item{text-align:center}
+.transit-val{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:var(--deep)}
+.transit-lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:500px){.transit-box{grid-template-columns:1fr}}
+
+/* SECTIONS WITHIN ISLAND */
+.isec{margin-bottom:22px}
+.isec h3{font-size:1.1rem;font-weight:700;color:var(--deep);margin-bottom:8px;padding-bottom:4px;border-bottom:2px solid var(--pale)}
+.isec p,.isec li{font-size:.9rem;color:var(--txt2);line-height:1.68}
+.isec ul{list-style:none;padding-left:0}
+.isec li{padding:4px 0;padding-left:20px;position:relative}
+.isec li::before{content:'';position:absolute;left:2px;top:12px;width:8px;height:8px;border-radius:50%}
+.pro li::before{background:#3a8a2a}.con li::before{background:#c04030}
+.highlight li::before{background:var(--aegean)}
+
+/* SAMPLE ITINERARY */
+.sample{background:var(--sand);border-radius:10px;padding:18px 20px;margin:12px 0}
+.sample-day{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--sand-dk)}
+.sample-day:last-child{border-bottom:none}
+.sample-num{width:28px;height:28px;border-radius:50%;background:var(--aegean);color:var(--white);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.sample-content{font-size:.87rem;color:var(--txt2)}
+.sample-content strong{color:var(--txt)}
+
+/* TAKEAWAY */
+.takeaway{padding:16px 20px;border-radius:10px;margin:12px 0;font-size:.9rem;font-style:italic;color:var(--txt2);line-height:1.7}
+.takeaway.santorini{background:#e8f0fa;border-left:3px solid var(--aegean)}
+.takeaway.naxos{background:#eaf0e4;border-left:3px solid var(--olive)}
+.takeaway.crete{background:#faf0ea;border-left:3px solid var(--terra)}
+.takeaway.milos{background:#e4f0f0;border-left:3px solid var(--teal)}
+.takeaway.paros{background:#f0eaf4;border-left:3px solid var(--plum)}
+.takeaway.hydra{background:#f4f0ea;border-left:3px solid #8a6a44}
+
+/* FIT SCORE */
+.fit{display:flex;align-items:center;gap:16px;padding:16px 20px;background:var(--lightest);border-radius:10px;margin:16px 0}
+.fit-score{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;line-height:1}
+.fit-label{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.fit-bar{flex:1;height:10px;background:var(--pale);border-radius:5px;overflow:hidden}
+.fit-fill{height:100%;border-radius:5px;transition:width .3s}
+
+/* VERDICT */
+.verdict{background:linear-gradient(135deg,var(--deep),var(--aegean));border-radius:16px;padding:32px;color:var(--white);margin-top:24px}
+.verdict h3{font-size:1.5rem;margin-bottom:12px}
+.verdict p{font-size:.93rem;opacity:.92;line-height:1.72}
+.verdict .rec{display:inline-block;margin-top:12px;padding:8px 20px;background:rgba(255,255,255,.15);border-radius:10px;font-weight:600;font-size:.9rem}
+
+/* TABLE */
+.cmp-table{width:100%;border-collapse:collapse;font-size:.82rem;margin:20px 0}
+.cmp-table th{background:var(--deep);color:var(--white);padding:10px 10px;text-align:center;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
+.cmp-table th:first-child{text-align:left;border-radius:8px 0 0 0}
+.cmp-table th:last-child{border-radius:0 8px 0 0}
+.cmp-table td{padding:8px 10px;border-bottom:1px solid var(--bdr);text-align:center;vertical-align:middle}
+.cmp-table td:first-child{text-align:left;font-weight:600;color:var(--txt)}
+.cmp-table tr:nth-child(even){background:var(--lightest)}
+.best{background:#e8f5e9!important;color:#2e7d32;font-weight:700}
+
+footer{background:var(--deep);color:var(--white);padding:36px;text-align:center;font-size:.85rem;opacity:.85}
+@media(max-width:640px){.hero{padding:56px 16px 48px}.island-head,.island-body{padding:20px 22px}.frame{padding:20px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div style="font-size:44px;margin-bottom:10px">🏝️</div>
+  <h1>Which Greek Island?</h1>
+  <p class="sub">An honest, personalized breakdown of your best options for 5 island days — built around exactly who's traveling and what you care about</p>
+  <div class="context">May 31 (afternoon arrival) → June 8 (last full day) · 5 travelers · First trip to Greece</div>
+</header>
+
+<nav class="inav"><div class="inav-inner">
+  <a href="#framework">Your 8 Days</a>
+  <a href="#santorini">Santorini</a>
+  <a href="#naxos">Naxos</a>
+  <a href="#crete">Crete</a>
+  <a href="#milos">Milos</a>
+  <a href="#paros">Paros</a>
+  <a href="#hydra">Hydra</a>
+  <a href="#matrix">Comparison</a>
+  <a href="#verdict">Verdict</a>
+</div></nav>
+
+<!-- FRAMEWORK -->
+<section id="framework"><div class="wrap">
+  <div class="sec-head"><h2>Your 8 Days, Realistically</h2><p>How the time actually breaks down given your flight schedule</p></div>
+  <div class="frame">
+    <p style="font-size:.92rem;color:var(--txt2);margin-bottom:16px">You land in Athens at <strong>4:00 PM on May 31</strong> and need to be at the airport by <strong>5:00 AM on June 9</strong>. That gives you 8 usable days, but Day 1 is half-gone and Day 8 ends early. Here's the realistic split:</p>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:.88rem;color:var(--txt2)">
+      <strong style="color:var(--terra)">May 31 (Sun)</strong><span>Arrive 4 PM → evening only. Not a full day.</span>
+      <strong>Jun 1 (Mon)</strong><span>Full Athens day — Acropolis, Acropolis Museum, Plaka</span>
+      <strong>Jun 2 (Tue)</strong><span>Full Athens day — National Archaeological Museum, Exarchia, Central Market</span>
+      <strong>Jun 3 (Wed)</strong><span>Morning ferry to island (or half-day Athens + afternoon ferry)</span>
+      <strong>Jun 4 (Thu)</strong><span>Full island day</span>
+      <strong>Jun 5 (Fri)</strong><span>Full island day</span>
+      <strong>Jun 6 (Sat)</strong><span>Full island day</span>
+      <strong>Jun 7 (Sun)</strong><span>Full island day (or travel back if doing 2 islands)</span>
+      <strong style="color:var(--terra)">Jun 8 (Mon)</strong><span>Return to Athens by afternoon. Last evening, pack, sleep by 10 PM.</span>
+    </div>
+    <div style="margin-top:16px;padding:14px 18px;background:var(--lightest);border-left:3px solid var(--aegean);border-radius:0 8px 8px 0;font-size:.88rem;color:var(--txt2)">
+      <strong style="color:var(--deep)">The math:</strong> You have <strong>2 full days in Athens</strong> (June 1–2) and <strong>4–5 full days for an island</strong>, depending on ferry timing. A single island avoids burning two half-days on inter-island transit, and lets you arrive unhurried and leave without the stress of tight ferry connections. With two fit-but-older travelers in the group, that buffer matters.
+    </div>
+  </div>
+</div></section>
+
+<!-- ===================== SANTORINI ===================== -->
+<section id="santorini" style="background:var(--white);padding:52px 0"><div class="wrap">
+<div class="island">
+  <div class="island-head santorini">
+    <div class="island-emoji">🌋</div>
+    <div class="island-name">Santorini</div>
+    <div class="island-tagline">The caldera, the volcano, the postcard</div>
+    <div class="island-badges"><span class="badge">Iconic Views</span><span class="badge">Volcanic</span><span class="badge">Wine</span><span class="badge">No Car Needed</span></div>
+  </div>
+  <div class="island-body">
+    <div class="isec">
+      <h3>Getting There from Athens</h3>
+      <div class="transit-box">
+        <div class="transit-item"><div class="transit-val">⛴️ 5–8h</div><div class="transit-lbl">Ferry from Piraeus</div></div>
+        <div class="transit-item"><div class="transit-val">✈️ 45 min</div><div class="transit-lbl">Flight (Aegean/Sky Express)</div></div>
+        <div class="transit-item"><div class="transit-val">€40–120/pp</div><div class="transit-lbl">Cost range</div></div>
+      </div>
+      <p>The high-speed ferry (Seajets, ~5h, €70–85/pp) or the large Blue Star (~7.5h, €45–60/pp business) depart from Piraeus. Or fly — Aegean Airlines and Sky Express run several daily flights at €60–120/pp. <strong>For your group, the morning flight on Jun 3 is the best option</strong> — it saves 5+ hours of transit and gets you to the island by lunchtime. On the return, fly back Jun 8 afternoon.</p>
+    </div>
+
+    <div class="isec">
+      <h3>What You'd Do (5 days on-island)</h3>
+      <ul class="highlight">
+        <li><strong>Caldera walk, Fira → Imerovigli:</strong> The most photographed promenade in Greece. Paved, gentle slope, ~45 min. Blue-domed churches, white cliff houses, volcano views. Free. Doable for your whole group.</li>
+        <li><strong>Volcano & Hot Springs boat tour:</strong> Sail to Nea Kameni (hike the active crater), swim in mineral hot springs. Half-day, €30–45/pp. A genuinely unique experience — you're walking on a volcano that last erupted in 1950.</li>
+        <li><strong>Akrotiri:</strong> Minoan city preserved under volcanic ash since ~1600 BC. Often called "Greece's Pompeii." Covered walkways (no sun issue). €12/pp. This connects powerfully with the Akrotiri frescoes you'll have already seen at Athens' National Archaeological Museum.</li>
+        <li><strong>Oia sunset:</strong> The world's most famous sunset viewing spot. Early June is manageable — not the July/August madness. Best strategy: secure a restaurant table with drinks rather than fighting for space at the castle ruins.</li>
+        <li><strong>Wine tasting:</strong> Santorini produces exceptional volcanic Assyrtiko wine. Santo Wines and Venetsanos have cliff-edge terraces overlooking the caldera. €15–25/pp for a flight.</li>
+        <li><strong>Pyrgos village:</strong> Highest village on the island, 360° panoramic views, almost no tourists. Venetian castle ruins. Free.</li>
+        <li><strong>Black sand beaches:</strong> Perissa and Kamari offer organized beach days with a dramatically different landscape than Caribbean-style beaches.</li>
+      </ul>
+    </div>
+
+    <div class="isec">
+      <h3>Sample 5-Day Itinerary</h3>
+      <div class="sample">
+        <div class="sample-day"><div class="sample-num">1</div><div class="sample-content"><strong>Arrive + Fira caldera walk.</strong> Fly in morning, check in Fira by noon. Afternoon walk to Firostefani. First sunset from the caldera edge. Dinner at Argo (views) or Naoussa Tavern (value).</div></div>
+        <div class="sample-day"><div class="sample-num">2</div><div class="sample-content"><strong>Volcano boat tour + wine tasting.</strong> Morning volcano/hot springs excursion (half-day). Afternoon wine tasting at Santo Wines. Evening bus to Oia for sunset + dinner at Ammoudi Fish Tavern.</div></div>
+        <div class="sample-day"><div class="sample-num">3</div><div class="sample-content"><strong>Akrotiri + Red Beach + Perissa.</strong> Morning archaeological site. Walk to Red Beach for photos. Bus to Perissa for black sand beach afternoon. Dinner in Fira.</div></div>
+        <div class="sample-day"><div class="sample-num">4</div><div class="sample-content"><strong>Pyrgos + leisure day.</strong> Morning visit to Pyrgos village. Museum of Prehistoric Thera if interested. Afternoon at leisure — pool, shopping, or repeat a favorite spot. Splurge farewell dinner at Mama Thira (farm-to-table, great veg menu).</div></div>
+        <div class="sample-day"><div class="sample-num">5</div><div class="sample-content"><strong>Last morning + fly to Athens.</strong> Morning shopping or one more caldera coffee. Afternoon flight back. Last Athens evening.</div></div>
+      </div>
+    </div>
+
+    <div class="isec">
+      <h3>The Honest Negatives</h3>
+      <ul class="con">
+        <li><strong>Prices are 30–50% higher</strong> than other islands for accommodation, food, and activities. A caldera-view dinner for 5 easily runs €150+. Inland Fira restaurants are more reasonable but you're still paying a Santorini tax.</li>
+        <li><strong>Oia and Fira can feel like tourist processing plants</strong> at peak hours. Jewelry shops, cruise-ship crowds in midday, aggressive restaurant touts. Early June is better than August, but it's not quiet.</li>
+        <li><strong>The beaches are not great.</strong> Black volcanic sand gets scorching hot, the water is deep fast (no gentle wading), and the coastline is dramatic but not inviting for leisurely swims the way golden-sand islands are.</li>
+        <li><strong>The port (Athinios) is chaotic.</strong> Steep cliff access, limited buses, everyone fighting for taxis. Pre-booked transfers are essential.</li>
+        <li><strong>It's a sightseeing island, not a relaxation island.</strong> If your group wants lazy beach mornings with a book, Santorini will feel like you're "doing activities" every day.</li>
+        <li><strong>Vegetarian dining exists but isn't exceptional.</strong> Fava and tomatokeftedes are fantastic Santorini specialties. But many restaurants lean heavily on seafood and meat, and the vegetarian options at tourist-heavy spots can feel like afterthoughts.</li>
+      </ul>
+    </div>
+
+    <div class="isec">
+      <h3>What You'd Take Away</h3>
+      <div class="takeaway santorini">"We saw one of the most dramatic landscapes on Earth. The caldera at sunset genuinely took our breath away. Walking on the active volcano felt surreal. The Akrotiri ruins connected ancient history with the geology in a way nothing else could. It was expensive and touristy in spots, but the visual experience was absolutely singular — there's nothing like it anywhere else we've traveled, and we've been to a lot of places."</div>
+    </div>
+
+    <div class="fit">
+      <div><div class="fit-score" style="color:var(--aegean)">82</div><div class="fit-label">Fit Score /100</div></div>
+      <div style="flex:1"><div class="fit-bar"><div class="fit-fill" style="width:82%;background:var(--aegean)"></div></div><p style="font-size:.78rem;color:var(--muted);margin-top:4px">Loses points on budget, beaches, relaxed pace. Gains on once-in-a-lifetime scenery, no car needed, accessibility.</p></div>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<!-- ===================== NAXOS ===================== -->
+<section id="naxos"><div class="wrap">
+<div class="island">
+  <div class="island-head naxos">
+    <div class="island-emoji">🏖️</div>
+    <div class="island-name">Naxos</div>
+    <div class="island-tagline">The authentic island with the best beaches</div>
+    <div class="island-badges"><span class="badge">Beaches</span><span class="badge">Authentic</span><span class="badge">Food</span><span class="badge">No Car Needed</span></div>
+  </div>
+  <div class="island-body">
+    <div class="isec">
+      <h3>Getting There from Athens</h3>
+      <div class="transit-box">
+        <div class="transit-item"><div class="transit-val">⛴️ 3.5–5.5h</div><div class="transit-lbl">Ferry from Piraeus</div></div>
+        <div class="transit-item"><div class="transit-val">✈️ 40 min</div><div class="transit-lbl">Flight (limited)</div></div>
+        <div class="transit-item"><div class="transit-val">€43–80/pp</div><div class="transit-lbl">Cost (ferry)</div></div>
+      </div>
+      <p>Blue Star Ferries runs large stable conventional ferries (~5h, €43–80/pp for economy/business). Seajets high-speed runs ~3.5h but costs €70–95/pp and is bumpier. Naxos has a small airport with limited flights from Athens (Olympic/Sky Express, but not daily). <strong>The Blue Star business class ferry is the recommended route</strong> — comfortable, scenic, and the arrival past the Portara is iconic. Return the same way, or fly if schedule allows.</p>
+    </div>
+
+    <div class="isec">
+      <h3>What You'd Do (5 days on-island)</h3>
+      <ul class="highlight">
+        <li><strong>Plaka Beach:</strong> A 4 km stretch of golden sand and turquoise water — consistently rated one of the best beaches in Europe. Shallow, gentle entry. Unorganized sections are nearly empty even in June. This is the beach day your group has been dreaming of.</li>
+        <li><strong>Naxos Town (Chora):</strong> Venetian Kastro (13th-century castle quarter), atmospheric medieval alleys, the Portara (Temple of Apollo gateway) at sunset — genuinely one of Greece's most romantic spots and completely free.</li>
+        <li><strong>Mountain villages:</strong> Halki (Vallindras Kitron Distillery, free tasting), Apeiranthos ("the marble village" — narrow marble-paved alleys, Venetian towers, tiny museums, mountain cafe culture). Filoti, the largest village, sits below Mt. Zas (Zeus's legendary birthplace). <strong>A half-day tour covers these without needing a car.</strong></li>
+        <li><strong>Temple of Demeter (Sangri):</strong> Partially reconstructed ancient temple in a pastoral setting. Quiet, uncrowded, deeply atmospheric. €4/pp.</li>
+        <li><strong>Local food culture:</strong> Naxos is the agricultural heart of the Cyclades — local potatoes, graviera cheese, kitron liqueur, fresh-caught fish. The tavernas serve what the island grows. This is where your vegetarians will eat best in all of Greece.</li>
+        <li><strong>Kouros statues:</strong> Two colossal unfinished marble statues from the 7th century BC, lying where they were abandoned in ancient quarries. Free to visit, eerily powerful.</li>
+      </ul>
+    </div>
+
+    <div class="isec">
+      <h3>Sample 5-Day Itinerary</h3>
+      <div class="sample">
+        <div class="sample-day"><div class="sample-num">1</div><div class="sample-content"><strong>Arrive + Portara sunset.</strong> Ferry arrives ~5 PM. Taxi to Agios Prokopios. Evening walk to Portara for sunset, dinner in Naxos Town at To Elliniko.</div></div>
+        <div class="sample-day"><div class="sample-num">2</div><div class="sample-content"><strong>Beach day.</strong> Morning at Plaka Beach. Lunch at Gorgona (Agia Anna, on the sand). Afternoon explore Naxos Town — Kastro, Archaeological Museum, kitron tasting at Vallindras. Waterfront dinner.</div></div>
+        <div class="sample-day"><div class="sample-num">3</div><div class="sample-content"><strong>Mountain villages tour.</strong> Half-day tour: Halki, Apeiranthos, Temple of Demeter. Lunch in a mountain taverna. Return for afternoon beach or pool time. Dinner at Scirocco with Portara views.</div></div>
+        <div class="sample-day"><div class="sample-num">4</div><div class="sample-content"><strong>Beach + Kouros + leisure.</strong> Morning swim at Agios Prokopios or Mikri Vigla. Visit a Kouros statue. Afternoon at leisure — cooking class, or rent bikes along the coast. Farewell dinner at Apostolis (waterfront seafood).</div></div>
+        <div class="sample-day"><div class="sample-num">5</div><div class="sample-content"><strong>Last morning + ferry back.</strong> Morning shopping or final beach dip. Midday ferry to Piraeus (~5h). Arrive Athens early evening.</div></div>
+      </div>
+    </div>
+
+    <div class="isec">
+      <h3>The Honest Negatives</h3>
+      <ul class="con">
+        <li><strong>No "jaw-drop" moment.</strong> Naxos is beautiful in a gentle, warm way — golden beaches, green hills, stone villages. But there's no caldera, no volcanic moonscape, no single view that makes you gasp. If you're hoping for an iconic Greece photo, you'll wish you went to Santorini.</li>
+        <li><strong>The mountain interior genuinely benefits from a car.</strong> The half-day tour covers it, but you're on someone else's schedule. Without a car, you're limited to what the buses and tours access, and the east coast's wild beaches (Moutsouna, Lionas) are unreachable.</li>
+        <li><strong>Nightlife and "scene" are minimal.</strong> This is a plus for your group's pace, but it also means evenings are quiet. After dinner, there's not much to do.</li>
+        <li><strong>The 5-hour ferry is a real chunk of your trip.</strong> Two of your island days lose half a day each to transit. A flight exists but is limited and unreliable in scheduling.</li>
+        <li><strong>It doesn't "feel special" on Instagram.</strong> Honest truth: Naxos doesn't photograph as dramatically as Santorini or Milos. The beauty is experiential — the feel of warm sand, the taste of fresh graviera, the quiet of a marble village. That's harder to share with people back home.</li>
+      </ul>
+    </div>
+
+    <div class="isec">
+      <h3>What You'd Take Away</h3>
+      <div class="takeaway naxos">"We actually lived like Greeks for a few days. We waded in turquoise water that felt private even in June, ate cheese that was made on the island that morning, tasted a liqueur made nowhere else on earth, and wandered marble villages where every old man said hello. It was the most relaxing part of our trip and felt the most real. We didn't get the Santorini postcard, but we got something that felt like it was ours."</div>
+    </div>
+
+    <div class="fit">
+      <div><div class="fit-score" style="color:var(--olive)">88</div><div class="fit-label">Fit Score /100</div></div>
+      <div style="flex:1"><div class="fit-bar"><div class="fit-fill" style="width:88%;background:var(--olive)"></div></div><p style="font-size:.78rem;color:var(--muted);margin-top:4px">Highest overall fit. Excellent beaches, food, pace, budget, no car. Loses points on visual drama and evening variety.</p></div>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<!-- ===================== CRETE ===================== -->
+<section id="crete" style="background:var(--white);padding:52px 0"><div class="wrap">
+<div class="island">
+  <div class="island-head crete">
+    <div class="island-emoji">🏺</div>
+    <div class="island-name">Crete (Chania)</div>
+    <div class="island-tagline">An entire country disguised as an island</div>
+    <div class="island-badges"><span class="badge">Culture</span><span class="badge">Food</span><span class="badge">History</span><span class="badge">Car Helpful</span></div>
+  </div>
+  <div class="island-body">
+    <div class="isec">
+      <h3>Getting There from Athens</h3>
+      <div class="transit-box">
+        <div class="transit-item"><div class="transit-val">✈️ 55 min</div><div class="transit-lbl">Flight to Chania (CHQ)</div></div>
+        <div class="transit-item"><div class="transit-val">⛴️ 9h overnight</div><div class="transit-lbl">Ferry to Heraklion/Souda</div></div>
+        <div class="transit-item"><div class="transit-val">€50–120/pp</div><div class="transit-lbl">Flight cost</div></div>
+      </div>
+      <p>Multiple daily flights to Chania (CHQ) on Aegean, Sky Express, Ryanair. Under an hour, €50–120/pp. The overnight ferry (ANEK Lines, ~9h, €35–55/pp with cabin) is romantic but eats a full night. <strong>Fly both ways — it's fast, cheap, and saves you two half-days.</strong> Base entirely in Chania's Old Town; it's walkable and gorgeous.</p>
+    </div>
+
+    <div class="isec">
+      <h3>What You'd Do (5 days on-island)</h3>
+      <ul class="highlight">
+        <li><strong>Chania Old Town:</strong> Venetian harbor, lighthouse walk, narrow alleys mixing Venetian, Ottoman, and Greek architecture. Jewish Quarter, Turkish Quarter. It rivals the beauty of any small Mediterranean city you've seen — including parts of Florence and Cinque Terre.</li>
+        <li><strong>Elafonisi Beach:</strong> Pink-sand, lagoon-style beach on the southwest tip. Warm, shallow water, surreal color. Often ranked in Europe's top 5 beaches. But it's a 1.5-hour drive or organized bus tour from Chania.</li>
+        <li><strong>Balos Lagoon:</strong> Caribbean-meets-Greece turquoise lagoon accessible by boat from Kissamos (~1h west of Chania). Photos don't do it justice. Day-trip boat tours run ~€25–35/pp.</li>
+        <li><strong>Knossos Palace (Heraklion):</strong> 3,500-year-old Minoan palace — the oldest advanced civilization in Europe. A day trip from Chania (2.5h bus each way) or combined with a flight connection. Fascinating but the day trip is long.</li>
+        <li><strong>Cretan cuisine:</strong> Crete has the richest food culture in Greece, rooted in the Mediterranean diet. Olive oil, wild greens, snails, cheese pies (kalitsounia), honey-soaked pastries. <strong>Your vegetarians will be in paradise</strong> — Cretan cooking has an entire tradition of "ladera" (olive oil-based vegetable dishes) that's deeper than anywhere else in Greece.</li>
+        <li><strong>Samaria Gorge:</strong> Europe's longest gorge — a 16 km one-way hike through dramatic canyon walls. Spectacular, but it's a full-day commitment (6–7 hours hiking) and genuinely strenuous. Probably too much for your 60s travelers unless they're strong hikers.</li>
+      </ul>
+    </div>
+
+    <div class="isec">
+      <h3>Sample 5-Day Itinerary</h3>
+      <div class="sample">
+        <div class="sample-day"><div class="sample-num">1</div><div class="sample-content"><strong>Arrive Chania + Old Town.</strong> Fly in morning. Check into Old Town Airbnb. Afternoon wander the Venetian harbor, lighthouse, alleys. Dinner at Tamam (Ottoman-era building, creative Cretan food, excellent veg).</div></div>
+        <div class="sample-day"><div class="sample-num">2</div><div class="sample-content"><strong>Elafonisi day trip.</strong> Organized bus tour or rental car to Elafonisi (1.5h each way). Full day at the pink-sand lagoon. Pack lunch or eat at the one beachside taverna. Return for dinner in Chania.</div></div>
+        <div class="sample-day"><div class="sample-num">3</div><div class="sample-content"><strong>Balos Lagoon boat trip.</strong> Bus to Kissamos, boat to Balos (~€30/pp). Half day at the lagoon. Return afternoon. Evening food tour or cooking class in Chania.</div></div>
+        <div class="sample-day"><div class="sample-num">4</div><div class="sample-content"><strong>Chania deep dive + market.</strong> Morning at Municipal Market (agora). Visit Archaeological Museum. Afternoon beach at Nea Chora (walkable from Old Town). Olive oil tasting or winery visit. Farewell dinner at the harbor.</div></div>
+        <div class="sample-day"><div class="sample-num">5</div><div class="sample-content"><strong>Last morning + fly to Athens.</strong> Shopping, coffee at the harbor. Afternoon flight. Last Athens evening.</div></div>
+      </div>
+    </div>
+
+    <div class="isec">
+      <h3>The Honest Negatives</h3>
+      <ul class="con">
+        <li><strong>You really need a car for the best parts.</strong> Elafonisi and Balos — the two headliner beaches — are 1.5–2 hours from Chania on winding mountain roads. Without a car, you're locked into organized bus tours with fixed schedules, which goes against your group's preference.</li>
+        <li><strong>It doesn't feel like "the Greek islands."</strong> Crete is massive (bigger than Rhode Island). It's more like a small country with cities, highways, and mountains. You won't get the whitewashed Cycladic village experience at all. If this is possibly your only trip to Greece, that's a real gap.</li>
+        <li><strong>Knossos requires a long detour.</strong> It's in Heraklion, 2.5 hours east by bus. A day trip is exhausting and eats 5+ hours on transport. You'd either skip it (missing one of Greece's most important sites) or sacrifice an island day.</li>
+        <li><strong>Chania town beaches are mediocre.</strong> Nea Chora is fine but nothing special. The great beaches are all far away. You can't walk out your door and be on world-class sand the way you can on Naxos.</li>
+        <li><strong>5 days barely scratches the surface.</strong> Crete has enough for 2–3 weeks. With 5 days you'll see western Crete only and may feel like you left too much undone. This can be more frustrating than satisfying for completionist travelers.</li>
+      </ul>
+    </div>
+
+    <div class="isec">
+      <h3>What You'd Take Away</h3>
+      <div class="takeaway crete">"We felt like we discovered a whole other Greece that most tourists never see. Chania's harbor at sunset rivaled anything in Italy. The food was the best we had in Greece — and the vegetarian options were extraordinary, not an afterthought. Elafonisi was genuinely one of the most beautiful beaches we've ever seen. But we spent a lot of time in the car, and we left feeling like we'd barely begun to explore the island. If we come back to Greece, Crete is the full-trip destination."</div>
+    </div>
+
+    <div class="fit">
+      <div><div class="fit-score" style="color:var(--terra)">76</div><div class="fit-label">Fit Score /100</div></div>
+      <div style="flex:1"><div class="fit-bar"><div class="fit-fill" style="width:76%;background:var(--terra)"></div></div><p style="font-size:.78rem;color:var(--muted);margin-top:4px">Best food, deepest culture. Significantly penalized by car requirement and lack of Cycladic island experience. Better as a dedicated return trip.</p></div>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<!-- ===================== MILOS ===================== -->
+<section id="milos"><div class="wrap">
+<div class="island">
+  <div class="island-head milos">
+    <div class="island-emoji">🪨</div>
+    <div class="island-name">Milos</div>
+    <div class="island-tagline">The most dramatic natural scenery in the Cyclades</div>
+    <div class="island-badges"><span class="badge">Nature</span><span class="badge">Boat Tours</span><span class="badge">Off-Beat</span><span class="badge">Car Needed</span></div>
+  </div>
+  <div class="island-body">
+    <div class="isec">
+      <h3>Getting There from Athens</h3>
+      <div class="transit-box">
+        <div class="transit-item"><div class="transit-val">⛴️ 3.5–7h</div><div class="transit-lbl">Ferry from Piraeus</div></div>
+        <div class="transit-item"><div class="transit-val">✈️ 40 min</div><div class="transit-lbl">Flight (limited, seasonal)</div></div>
+        <div class="transit-item"><div class="transit-val">€35–85/pp</div><div class="transit-lbl">Cost (ferry)</div></div>
+      </div>
+      <p>Seajets high-speed runs 3.5h; conventional ferries take 5–7h. Flights exist on Olympic/Sky Express but are seasonal and sell out quickly. The ferry routing is good — Milos is on a direct line from Piraeus. <strong>Be aware that Milos to Athens return options are more limited than Santorini or Naxos.</strong></p>
+    </div>
+
+    <div class="isec">
+      <h3>What You'd Do (5 days on-island)</h3>
+      <ul class="highlight">
+        <li><strong>Kleftiko boat tour:</strong> The single highest-rated day-activity in the Greek islands. Sail to pirate caves of white volcanic rock, swim in turquoise lagoons only accessible by sea. Lunch on board. Full-day, ~€80–200/pp depending on boat size. <strong>Non-negotiable if you go to Milos.</strong></li>
+        <li><strong>Sarakiniko Beach:</strong> A lunar landscape of smooth white volcanic rock meeting turquoise water. Unlike anything else in Greece — or most places on Earth. Free.</li>
+        <li><strong>Klima & Mandrakia:</strong> Tiny fishing villages with candy-colored boathouses (sirmata) carved into cliffs. Insanely photogenic. Free to wander.</li>
+        <li><strong>Plaka village:</strong> Milos's hilltop capital with a castle ruin, panoramic views, and winding alleys. Sunset from the castle rivals Oia without the crowds.</li>
+        <li><strong>Fyriplaka Beach:</strong> Wide bay, calm turquoise water, colorful cliff walls. One of the best organized beaches for a full day.</li>
+        <li><strong>Catacombs of Milos:</strong> 2nd-century Christian catacombs — one of only three such sites in the world (alongside Rome and the Holy Land). Small but historically significant. €4/pp.</li>
+      </ul>
+    </div>
+
+    <div class="isec">
+      <h3>Sample 5-Day Itinerary</h3>
+      <div class="sample">
+        <div class="sample-day"><div class="sample-num">1</div><div class="sample-content"><strong>Arrive + Plaka sunset.</strong> Ferry arrives midday. Pick up rental car. Check in near Adamas or Pollonia. Drive to Plaka for castle sunset. Dinner in Adamas harbor.</div></div>
+        <div class="sample-day"><div class="sample-num">2</div><div class="sample-content"><strong>Kleftiko boat tour.</strong> Full-day sailing tour. Pirate caves, swimming, lunch on board. Return late afternoon. Relaxed evening.</div></div>
+        <div class="sample-day"><div class="sample-num">3</div><div class="sample-content"><strong>Sarakiniko + fishing villages.</strong> Morning at Sarakiniko's lunar landscape. Drive to Klima and Mandrakia for photos. Afternoon at Fyriplaka beach. Dinner at Medusa in Mandrakia.</div></div>
+        <div class="sample-day"><div class="sample-num">4</div><div class="sample-content"><strong>Beach hopping + catacombs.</strong> Visit Catacombs and ancient theater. Drive to Tsigrado or Firopotamos beach. Afternoon at leisure. Farewell dinner with sunset in Plaka.</div></div>
+        <div class="sample-day"><div class="sample-num">5</div><div class="sample-content"><strong>Last morning + ferry back.</strong> Return car. Catch ferry to Piraeus. Arrive Athens evening.</div></div>
+      </div>
+    </div>
+
+    <div class="isec">
+      <h3>The Honest Negatives</h3>
+      <ul class="con">
+        <li><strong>You need a car. Full stop.</strong> Milos has minimal public transit. The best beaches, villages, and viewpoints are spread across the island on unpaved roads. Without a car, you're stuck in Adamas. This is a dealbreaker given your preference.</li>
+        <li><strong>The roads are rough.</strong> Many beach access roads are unpaved, potholed, and steep. This is fine for adventurous 30-somethings but adds real stress with older travelers in the car.</li>
+        <li><strong>Boat tours depend on weather.</strong> The Meltemi wind (strong northerlies) is common in the Cyclades. If it blows, your Kleftiko tour gets rerouted or canceled entirely. Since this is THE reason to visit Milos, a cancellation is devastating.</li>
+        <li><strong>Less cultural depth than Naxos or Santorini.</strong> The catacombs and ancient theater are interesting but small. There are no major museums or archaeological sites. If history is important, you'll feel a gap.</li>
+        <li><strong>Accommodation is limited and books early.</strong> Milos has far fewer rooms than Naxos or Santorini. A 2BR apartment for 5 people in early June may be hard to find if you're booking less than 2–3 months out.</li>
+        <li><strong>Vegetarian dining is thinner.</strong> Milos restaurants lean heavily on seafood. The veg options exist but they're not the highlight the way they are on Naxos or Crete.</li>
+      </ul>
+    </div>
+
+    <div class="isec">
+      <h3>What You'd Take Away</h3>
+      <div class="takeaway milos">"The natural scenery blew our minds. Sarakiniko looked like we'd landed on another planet. The Kleftiko caves were the most beautiful thing we saw in all of Greece — swimming in that turquoise water between white rock pillars was surreal. The fishing villages were picture-perfect. But it was a driving-heavy trip, the roads stressed us out sometimes, and outside of the scenery, there wasn't much cultural depth. It felt like a nature trip, not a Greece trip."</div>
+    </div>
+
+    <div class="fit">
+      <div><div class="fit-score" style="color:var(--teal)">68</div><div class="fit-label">Fit Score /100</div></div>
+      <div style="flex:1"><div class="fit-bar"><div class="fit-fill" style="width:68%;background:var(--teal)"></div></div><p style="font-size:.78rem;color:var(--muted);margin-top:4px">Highest natural beauty score. Heavily penalized by car requirement, rough roads, weather risk, and thinner culture/food offerings for your group.</p></div>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<!-- ===================== PAROS ===================== -->
+<section id="paros" style="background:var(--white);padding:52px 0"><div class="wrap">
+<div class="island">
+  <div class="island-head paros">
+    <div class="island-emoji">🎨</div>
+    <div class="island-name">Paros</div>
+    <div class="island-tagline">The balanced charmer — a little of everything</div>
+    <div class="island-badges"><span class="badge">Charming</span><span class="badge">Balanced</span><span class="badge">Walkable</span><span class="badge">No Car Needed</span></div>
+  </div>
+  <div class="island-body">
+    <div class="isec">
+      <h3>Getting There from Athens</h3>
+      <div class="transit-box">
+        <div class="transit-item"><div class="transit-val">⛴️ 3–4.5h</div><div class="transit-lbl">Ferry from Piraeus</div></div>
+        <div class="transit-item"><div class="transit-val">✈️ 40 min</div><div class="transit-lbl">Flight (seasonal)</div></div>
+        <div class="transit-item"><div class="transit-val">€35–75/pp</div><div class="transit-lbl">Cost (ferry)</div></div>
+      </div>
+      <p>Very well-connected by ferry — multiple daily sailings, faster than Naxos (it's the first major Cycladic stop). Also has an airport with seasonal flights. Paros sits in the center of the Cyclades, making it a natural hub.</p>
+    </div>
+
+    <div class="isec">
+      <h3>What You'd Do (5 days on-island)</h3>
+      <ul class="highlight">
+        <li><strong>Naoussa:</strong> A fishing port turned charming village with galleries, boutiques, and excellent restaurants ringing a small harbor. Often called "Mykonos without the parties." This is where you'd base and it's entirely walkable.</li>
+        <li><strong>Parikia (main town):</strong> The Panagia Ekatontapiliani — one of the oldest and most important Byzantine churches in Greece (4th century). The old market street has character without tourist kitsch.</li>
+        <li><strong>Beaches:</strong> Kolymbithres (unusual smooth granite boulders), Santa Maria (long golden sand), Golden Beach (windsurfing center). Good variety, though not quite Naxos-level for pure "wow."</li>
+        <li><strong>Lefkes village:</strong> A hilltop marble village in the interior with panoramic views, connected by the Byzantine Road (a historic marble-paved path you can hike). Similar to Naxos's Apeiranthos but more accessible.</li>
+        <li><strong>Day trip to Antiparos:</strong> A 10-minute ferry to a tiny island with a famous stalactite cave and a single charming village. Tom Hanks has a house there. Very easy half-day trip.</li>
+        <li><strong>Food & wine:</strong> Paros has a growing food scene. Good tavernas, a couple of noteworthy wineries (Moraitis), and local cheese production. Not as deep as Naxos or Crete, but solid.</li>
+      </ul>
+    </div>
+
+    <div class="isec">
+      <h3>The Honest Negatives</h3>
+      <ul class="con">
+        <li><strong>Jack of all trades, master of none.</strong> Paros does everything well but nothing best. Beaches are good but not as stunning as Naxos. Villages are cute but not as atmospheric as Santorini or Chania. History exists but isn't deep. For your "might not come back" framing, Paros might feel like you picked the safe option and missed the special one.</li>
+        <li><strong>Naoussa is getting more touristic each year.</strong> It's still charming, but the influx of boutique hotels and Instagram attention means prices are rising and crowds are growing. Early June is still manageable.</li>
+        <li><strong>5 days might be too long.</strong> Many travelers say 3 days on Paros is ideal. With 5, you may run out of new things to do by Day 4 unless you're content with repeated beach days.</li>
+        <li><strong>No single must-see attraction.</strong> There's no Acropolis, no caldera, no Akrotiri. The appeal is ambient and cumulative. If your group likes checking things off a list, Paros can feel aimless.</li>
+      </ul>
+    </div>
+
+    <div class="isec">
+      <h3>What You'd Take Away</h3>
+      <div class="takeaway paros">"Paros was lovely — really lovely. Naoussa at dusk was magical, the beaches were beautiful, and the pace was exactly what we wanted. But when people ask 'what was the highlight of Greece?' we'd struggle to point to one thing. It was a mood, not a moment. For a first trip where we might not return, we might wish we'd picked somewhere with a stronger identity."</div>
+    </div>
+
+    <div class="fit">
+      <div><div class="fit-score" style="color:var(--plum)">78</div><div class="fit-label">Fit Score /100</div></div>
+      <div style="flex:1"><div class="fit-bar"><div class="fit-fill" style="width:78%;background:var(--plum)"></div></div><p style="font-size:.78rem;color:var(--muted);margin-top:4px">Solid on walkability, pace, and charm. Loses points on uniqueness, long-stay engagement, and the "might not return" factor.</p></div>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<!-- ===================== HYDRA ===================== -->
+<section id="hydra"><div class="wrap">
+<div class="island">
+  <div class="island-head hydra">
+    <div class="island-emoji">🫏</div>
+    <div class="island-name">Hydra</div>
+    <div class="island-tagline">The car-free art island — 90 minutes from Athens</div>
+    <div class="island-badges"><span class="badge">Car-Free</span><span class="badge">Close to Athens</span><span class="badge">Artistic</span><span class="badge">Compact</span></div>
+  </div>
+  <div class="island-body">
+    <div class="isec">
+      <h3>Getting There from Athens</h3>
+      <div class="transit-box">
+        <div class="transit-item"><div class="transit-val">⛴️ 1–2h</div><div class="transit-lbl">High-speed from Piraeus</div></div>
+        <div class="transit-item"><div class="transit-val">€30–42/pp</div><div class="transit-lbl">One-way cost</div></div>
+        <div class="transit-item"><div class="transit-val">9–12/day</div><div class="transit-lbl">Daily sailings</div></div>
+      </div>
+      <p>The easiest island to reach from Athens. High-speed catamarans only (no conventional ferries). Up to 12 sailings daily, so you have enormous flexibility. No airport — ferry is the only option, but it's so fast and frequent that it barely feels like a commitment.</p>
+    </div>
+
+    <div class="isec">
+      <h3>What You'd Do (5 days on-island)</h3>
+      <ul class="highlight">
+        <li><strong>The harbor:</strong> One of the most photographed harbors in Greece — a crescent of grey stone mansions, cannons, fishing boats, and cafe terraces. Completely car-free. The atmosphere is immediately special.</li>
+        <li><strong>Hiking trails:</strong> 11 marked paths across the island through pine forests to monasteries and swimming coves. The coastal path to Vlychos beach (~40 min) is accessible for all fitness levels.</li>
+        <li><strong>Water taxis to beaches:</strong> Vlychos, Bisti, Agios Nikolaos — reached by water taxi (€4–10/pp) from the harbor. Pebbly, clear water, undeveloped.</li>
+        <li><strong>Historical Archive Museum & Koundouriotis Mansion:</strong> Naval history and Greek War of Independence heritage. Small but interesting if you enjoy history.</li>
+        <li><strong>Art & Leonard Cohen:</strong> Cohen lived here for years. The island has attracted artists and writers for decades. Several small galleries and a distinctive bohemian undercurrent.</li>
+      </ul>
+    </div>
+
+    <div class="isec">
+      <h3>The Honest Negatives</h3>
+      <ul class="con">
+        <li><strong>It's tiny. Five days is too many.</strong> Most travelers say 2–3 days is the sweet spot. By Day 4, you've walked every alley, seen every beach, and you're eating at the same 6 restaurants. There's not enough variety for a 5-day stay.</li>
+        <li><strong>Beaches are pebbly and small.</strong> If Plaka Beach on Naxos is a 10, Hydra's beaches are a 4. They're fine for swimming but there's no golden sand, no "beach day" culture. Your beach-lovers will be disappointed.</li>
+        <li><strong>It's not really "the Greek islands" experience.</strong> Hydra is Saronic (near the mainland), not Cycladic. No white-and-blue villages, no caldera, no windmills. It feels more like an Italian coastal town than a Greek island.</li>
+        <li><strong>Accommodation for 5 is very limited.</strong> Hydra is small and upscale. Finding a 2BR apartment is hard; you'd likely need 2 hotel rooms, which contradicts your budget approach.</li>
+        <li><strong>No car-free doesn't mean no hassle.</strong> You carry your own bags from the ferry. Getting to beaches requires water taxis (adds up) or hilly walks. For your 60s travelers, the hilly cobblestone terrain is more demanding than flat Naxos.</li>
+        <li><strong>Everything closes early and there's no nightlife.</strong> Hydra is quiet. Very quiet. By 10 PM, the island is asleep.</li>
+      </ul>
+    </div>
+
+    <div class="isec">
+      <h3>What You'd Take Away</h3>
+      <div class="takeaway hydra">"Hydra was hauntingly beautiful for two days — the harbor, the silence, the donkeys carrying groceries, the sense of stepping into a preserved past. But by Day 3, we were restless. We'd seen everything walkable and the beaches didn't hold us. It would have been perfect as a 2-night stop within a larger island-hopping trip, not as the sole island destination. For a once-in-a-lifetime Greece trip, we needed more."</div>
+    </div>
+
+    <div class="fit">
+      <div><div class="fit-score" style="color:#8a6a44">55</div><div class="fit-label">Fit Score /100</div></div>
+      <div style="flex:1"><div class="fit-bar"><div class="fit-fill" style="width:55%;background:#8a6a44"></div></div><p style="font-size:.78rem;color:var(--muted);margin-top:4px">Closest to Athens and completely car-free, but too small for 5 days, weak beaches, and limited accommodation for 5. Better as a 2-day add-on.</p></div>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<!-- ===================== MATRIX ===================== -->
+<section id="matrix" style="background:var(--white);padding:52px 0"><div class="wrap">
+  <div class="sec-head"><h2>The Full Comparison</h2><p>Each island scored against what actually matters for your group</p></div>
+  <div style="overflow-x:auto;border-radius:12px;box-shadow:var(--sh)">
+  <table class="cmp-table">
+    <thead><tr><th style="min-width:140px">Criteria</th><th>Santorini</th><th>Naxos</th><th>Crete</th><th>Milos</th><th>Paros</th><th>Hydra</th></tr></thead>
+    <tbody>
+      <tr><td>Beaches</td><td>★★★</td><td class="best">★★★★★</td><td>★★★★</td><td>★★★★</td><td>★★★★</td><td>★★</td></tr>
+      <tr><td>Scenery / Wow Factor</td><td class="best">★★★★★</td><td>★★★</td><td>★★★★</td><td class="best">★★★★★</td><td>★★★</td><td>★★★</td></tr>
+      <tr><td>History & Culture</td><td>★★★★</td><td>★★★★</td><td class="best">★★★★★</td><td>★★</td><td>★★★</td><td>★★★</td></tr>
+      <tr><td>Vegetarian Food</td><td>★★★</td><td class="best">★★★★★</td><td class="best">★★★★★</td><td>★★★</td><td>★★★★</td><td>★★★</td></tr>
+      <tr><td>No Car Needed</td><td class="best">★★★★★</td><td>★★★★</td><td>★★</td><td>★</td><td class="best">★★★★★</td><td class="best">★★★★★</td></tr>
+      <tr><td>Senior Comfort</td><td>★★★★</td><td class="best">★★★★★</td><td>★★★</td><td>★★★</td><td>★★★★</td><td>★★★</td></tr>
+      <tr><td>Budget-Friendly</td><td>★★</td><td class="best">★★★★★</td><td>★★★★</td><td>★★★</td><td>★★★★</td><td>★★★</td></tr>
+      <tr><td>5-Day Engagement</td><td>★★★★</td><td class="best">★★★★★</td><td>★★★★</td><td>★★★★</td><td>★★★</td><td>★★</td></tr>
+      <tr><td>"Only Trip" Payoff</td><td class="best">★★★★★</td><td>★★★★</td><td>★★★</td><td>★★★★</td><td>★★★</td><td>★★</td></tr>
+      <tr><td>Crowd Level (lower=better)</td><td>★★</td><td>★★★★</td><td>★★★★</td><td class="best">★★★★★</td><td>★★★★</td><td>★★★★</td></tr>
+      <tr style="background:var(--pale)!important"><td><strong>FIT SCORE</strong></td><td><strong>82</strong></td><td class="best"><strong>88</strong></td><td><strong>76</strong></td><td><strong>68</strong></td><td><strong>78</strong></td><td><strong>55</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<!-- ===================== VERDICT ===================== -->
+<section id="verdict"><div class="wrap">
+  <div class="sec-head"><h2>The Verdict</h2></div>
+  
+  <div class="verdict">
+    <h3>🏆 Naxos is the best single island for your group</h3>
+    <p>It scores highest across the criteria that matter most to you: exceptional beaches your seniors can wade into comfortably, the richest vegetarian food tradition in the Cyclades, no car needed for the core experience, genuine local culture that rewards your group's travel sophistication, and enough variety (beaches, villages, ruins, food) to fill 5 days without feeling repetitive or rushed.</p>
+    <p style="margin-top:12px">The main thing you sacrifice is the Santorini "postcard moment." That's real — there's nothing on Naxos that will make your jaw drop the way the caldera does. But for a group that's been to the Amalfi Coast, Cinque Terre, Chamonix, Kyoto, and Taipei, you know that the most memorable travel experiences are often the ones that feel personal and unhurried, not the ones where you're jostling for a sunset photo with 500 other people.</p>
+    <div class="rec">Athens (3 nights) + Naxos (5 nights) + Athens return (1 night) = 9 nights total</div>
+  </div>
+
+  <div style="margin-top:24px;padding:24px;background:var(--white);border-radius:14px;border:1px solid var(--bdr)">
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--deep);margin-bottom:12px">But if you can't let go of Santorini...</h3>
+    <p style="font-size:.9rem;color:var(--txt2);line-height:1.7">That's completely valid — it's a first trip, it might be the only trip, and Santorini exists at a visual register that nothing else in Greece matches. If the caldera is calling you, go. You'll spend more, the beaches won't be as good, and some moments will feel touristy, but the volcano boat tour, Akrotiri, and that first sunset from the caldera edge will embed themselves permanently. The fit score difference between Naxos (88) and Santorini (82) isn't enormous — it comes down to whether you prioritize <em>how the trip feels day-to-day</em> (Naxos) or <em>the singular moments you'll remember at 80</em> (Santorini).</p>
+    <p style="font-size:.9rem;color:var(--txt2);margin-top:12px">There's no wrong answer here. Both are excellent choices for your group. The others — Crete, Milos, Paros, Hydra — each have a clear reason to defer to a future trip.</p>
+  </div>
+</div></section>
+
+<footer>Which Greek Island? — Personalized Guide · May–June 2026 · 5 Travelers from Chatham, NJ</footer>
+
+<script>
+document.querySelectorAll('.inav a').forEach(a=>{
+  a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-52,behavior:'smooth'})})
+});
+</script>
+</body>
+</html>
